@@ -6,6 +6,9 @@
 <title>Chariot Sage - Private Retainer</title>
 <meta name="description" content="Indraneel Bhattacharya is retained privately by families and founders carrying real decisions. Relationship, self and business, read together through Astronetics.">
 <link rel="canonical" href="https://chariotsage.com/">
+<meta property="og:title" content="Chariot Sage - Private Retainer">
+<meta property="og:description" content="Indraneel Bhattacharya is retained privately by families and founders carrying real decisions.">
+<meta property="og:image" content="https://chariotsage.com/assets/iconic/IMG_9769.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Manrope:wght@200;300;400&display=swap" rel="stylesheet">
@@ -50,6 +53,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--b
 select option{background:#0b0c0d}
 button{margin-top:38px;background:transparent;color:var(--ink);border:.5px solid var(--brass);border-radius:999px;padding:13px 34px;letter-spacing:.3em;text-transform:uppercase;font-size:10px;cursor:pointer;font-family:Manrope,Arial,sans-serif;font-weight:300}
 footer{padding:70px 24px 90px;text-align:center;color:var(--faint);font-size:11px;line-height:2}
+.portrait{width:216px;height:216px;border-radius:50%;object-fit:cover;object-position:center 22%;border:.5px solid rgba(194,178,141,.55);padding:6px;margin:34px auto 6px;display:block;filter:grayscale(1)}
+.portrait-cap{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;color:#d8d2c4}
+.portrait-sub{color:var(--faint);font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;margin-top:2px}
 @media(max-width:700px){.three{grid-template-columns:1fr}nav .links{display:none}section{padding:88px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -95,6 +101,9 @@ footer{padding:70px 24px 90px;text-align:center;color:var(--faint);font-size:11p
 <section id="advisor">
   <div class="wrap">
     <div class="k">The Advisor</div>
+    <img class="portrait" src="assets/iconic/IMG_9769.jpg" alt="Indraneel Bhattacharya" loading="lazy">
+    <div class="portrait-cap">indraneel bhattacharya</div>
+    <div class="portrait-sub">Founder, Chariot Sage</div>
     <h2>An old seat beside power</h2>
     <div class="it">bhatta, the learned one. acharya, the teacher.</div>
     <p>Bhattacharya began as a title for a learned teacher, later carried by scholarly families who served as astrologer-priests and counsellors. Bearers of the name sat beside royal houses: Vidyadhar Bhattacharya, called by Maharaja Sawai Jai Singh II in 1727 to plan Jaipur. Kamalakanta Bhattacharya, guru and court advisor to Maharaja Tej Chandra of Bardhaman. The Janbari Bhattacharyas of Howrah, astrologers and royal confidantes across generations, patronised in the time of Maharaja Krishnachandra of Nadia.</p>
@@ -169,7 +178,8 @@ const P=[
 {n:'mars',f:'action initiation',r:142,L:355.433,rate:.524033,wf:2.2,amp:.66},
 {n:'jupiter',f:'exploration and expansion',r:160,L:34.351,rate:.083091,wf:.9,amp:.56},
 {n:'saturn',f:'regulation and persistence',r:176,L:49.954,rate:.033371,wf:.45,amp:.3},
-{n:'rahu',f:'intensified desire and novelty-seeking',r:190,L:125.045,rate:-.052954,wf:1.9,amp:.8}];
+{n:'rahu',f:'intensified desire and novelty-seeking',r:190,L:125.045,rate:-.052954,wf:1.9,amp:.8},
+{n:'ketu',f:'detachment, release and what is already known',r:190,L:305.045,rate:-.052954,wf:.5,amp:.28}];
 const signs=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
 const days=(Date.now()/86400000)-10957.5;
 P.forEach(p=>{p.a=((p.L+p.rate*days)%360+360)%360;p.drag=false;});
@@ -190,6 +200,8 @@ function draw(){
  stars.forEach(s=>{const a=.16+.58*Math.abs(Math.sin(t*.7+s[3]));if(s[4])spark(s[0]*W,s[1]*H,7*sc+3,a);else{x.globalAlpha=a;x.fillStyle='#fff';x.beginPath();x.arc(s[0]*W,s[1]*H,s[2]*1.3,0,7);x.fill();}});
  x.globalAlpha=1;
  x.strokeStyle='rgba(244,241,234,.36)';x.lineWidth=.8;x.beginPath();x.arc(cx,cy,210*sc*1.62,0,7);x.stroke();
+ const rq=pos(P[7],W,H),kq=pos(P[8],W,H);
+ x.strokeStyle='rgba(194,178,141,.16)';x.lineWidth=.8;x.setLineDash([2,7]);x.beginPath();x.moveTo(rq[0],rq[1]);x.lineTo(kq[0],kq[1]);x.stroke();x.setLineDash([]);
  P.forEach((p,i)=>{
   if(!p.drag&&!reduced)p.a=(p.a+p.rate*.0035+360)%360;
   x.strokeStyle=i===sel?'rgba(194,178,141,.5)':'rgba(244,241,234,.10)';x.lineWidth=.8;
@@ -219,7 +231,9 @@ draw();
 function pick(e){const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*2,my=(e.clientY-r.top)*2;let b=1e18,bi=sel;
  P.forEach((p,i)=>{const q=pos(p,c.width,c.height),d2=(q[0]-mx)**2+(q[1]-my)**2;if(d2<b){b=d2;bi=i;}});return bi;}
 c.addEventListener('pointerdown',e=>{sel=pick(e);drag=P[sel];drag.drag=true;c.setPointerCapture(e.pointerId);if(reduced)draw();});
-c.addEventListener('pointermove',e=>{if(!drag)return;const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*2-c.width/2,my=((e.clientY-r.top)*2-c.height/2)/.5;drag.a=((Math.atan2(my,mx)*180/Math.PI)+360)%360;if(reduced)draw();});
+c.addEventListener('pointermove',e=>{if(!drag)return;const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)*2-c.width/2,my=((e.clientY-r.top)*2-c.height/2)/.5;drag.a=((Math.atan2(my,mx)*180/Math.PI)+360)%360;
+ if(drag.n==='rahu'||drag.n==='ketu'){const o=P.find(p=>p.n===(drag.n==='rahu'?'ketu':'rahu'));o.a=(drag.a+180)%360;}
+ if(reduced)draw();});
 c.addEventListener('pointerup',()=>{if(drag)drag.drag=false;drag=null;});
 document.getElementById('applyForm').addEventListener('submit',e=>{
  e.preventDefault();
