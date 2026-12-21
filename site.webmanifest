@@ -1,0 +1,15 @@
+{
+  "name": "Chariot Sage",
+  "short_name": "Chariot Sage",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#030404",
+  "background_color": "#030404",
+  "display": "standalone"
+}
